@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>運動個人網站課程｜專業教練品牌打造</title>
+  <meta name="description" content="打造專屬運動個人網站，展示教練專業、課程服務、學員成果與報名表單。">
+
+  <style>
+    /* CSS:RESET-START */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", Arial, sans-serif;
+      background: #07111f;
+      color: #f8fafc;
+      line-height: 1.7;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+    /* CSS:RESET-END */
+
+    /* CSS:GLOBAL-START */
+    .section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 16px;
+      color: #38bdf8;
+    }
+
+    .section-text {
+      color: #cbd5e1;
+      max-width: 880px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-weight: 800;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #020617;
+      box-shadow: 0 10px 30px rgba(56,189,248,.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+    }
+    /* CSS:GLOBAL-END */
+
+    /* CSS:NAV-START */
+    .site-header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    }
+
+    .nav {
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 36px;
+      font-weight: 900;
+      color: #38bdf8;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(56,189,248,.55);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-link {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 8px 4px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 32px;
+      cursor: pointer;
+    }
+    /* CSS:NAV-END */
+
+    /* CSS:HERO-START */
+    .hero-section {
+      min-height: 100vh;
+      padding: 150px 8% 80px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.25), transparent 35%),
+        linear-gradient(135deg, #020617, #0f172a);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .hero-title {
+      font-size: 64px;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      font-weight: 900;
+    }
+
+    .hero-title span {
+      color: #38bdf8;
+    }
+
+    .hero-subtitle {
+      color: #e2e8f0;
+      font-size: 21px;
+      margin-bottom: 32px;
+      max-width: 720px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    }
+
+    .coach-visual {
+      height: 380px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(56, 189, 248, 0.8), rgba(99, 102, 241, 0.8)),
+        url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: end;
+      padding: 24px;
+    }
+
+    .coach-label {
+      background: rgba(2, 6, 23, 0.78);
+      padding: 16px;
+      border-radius: 16px;
+    }
+    /* CSS:HERO-END */
+
+    /* CSS:ABOUT-START */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .info-card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    .info-card h3 {
+      color: #facc15;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      color: #cbd5e1;
+    }
+    /* CSS:ABOUT-END */
+
+    /* CSS:SKILLS-START */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .skill-card {
+      background: #111827;
+      border: 1px solid #243244;
+      border-radius: 20px;
+      padding: 24px;
+      transition: 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+    }
+
+    .skill-number {
+      color: #38bdf8;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    /* CSS:SKILLS-END */
+
+    /* CSS:PROJECTS-START */
+    .filter-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 28px 0;
+    }
+
+    .filter-btn {
+      background: #111827;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .filter-btn.active {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: #111827;
+      border: 1px solid #243244;
+      border-radius: 22px;
+      padding: 26px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.5s;
+    }
+
+    .project-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card h3 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: #cbd5e1;
+    }
+
+    .project-more {
+      display: none;
+      margin-top: 16px;
+      color: #facc15;
+      font-size: 15px;
+    }
+
+    .project-card.open .project-more {
+      display: block;
+    }
+    /* CSS:PROJECTS-END */
+
+    /* CSS:CONTACT-START */
+    .contact-section {
+      background: #020617;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .contact-info {
+      background: #111827;
+      border-radius: 22px;
+      padding: 28px;
+      border: 1px solid #243244;
+    }
+
+    .contact-info h3 {
+      margin-bottom: 16px;
+      color: #38bdf8;
+    }
+
+    .contact-info p {
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .form {
+      background: #111827;
+      border-radius: 22px;
+      padding: 28px;
+      border: 1px solid #243244;
+    }
+
+    .form-row {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+      font-weight: 700;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #020617;
+      color: #f8fafc;
+      font-size: 16px;
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .error-message {
+      color: #fb7185;
+      font-size: 14px;
+      margin-top: 4px;
+      min-height: 20px;
+    }
+
+    .success-message {
+      color: #4ade80;
+      margin-top: 12px;
+      min-height: 24px;
+      font-weight: 700;
+    }
+    /* CSS:CONTACT-END */
+
+    /* CSS:BACKTOP-START */
+    .back-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: #38bdf8;
+      color: #020617;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+    }
+
+    .back-top.show {
+      display: block;
+    }
+    /* CSS:BACKTOP-END */
+
+    /* CSS:FOOTER-START */
+    .footer {
+      text-align: center;
+      padding: 26px;
+      background: #020617;
+      color: #94a3b8;
+      border-top: 1px solid #1e293b;
+    }
+    /* CSS:FOOTER-END */
+
+    /* CSS:RWD-START */
+    @media (max-width: 1100px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background: #020617;
+        flex-direction: column;
+        gap: 20px;
+        padding: 30px 8%;
+        display: none;
+        border-top: 1px solid rgba(255,255,255,.08);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-link {
+        width: 100%;
+        text-align: left;
+        font-size: 18px;
+      }
+
+      .logo {
+        font-size: 24px;
+      }
+
+      .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: 42px;
+      }
+
+      .hero-subtitle {
+        font-size: 18px;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .about-grid,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* CSS:RWD-END */
+  </style>
+</head>
+
+<body>
+
+  <!-- SECTION:NAV-START -->
+  <header class="site-header">
+    <nav class="nav">
+      <div class="logo">SPORT COACH</div>
+
+      <button class="menu-btn" type="button" aria-label="開啟選單">☰</button>
+
+      <div class="nav-links">
+        <button class="nav-link btn-link" type="button" data-target="hero">首頁</button>
+        <button class="nav-link btn-link" type="button" data-target="about">關於講師</button>
+        <button class="nav-link btn-link" type="button" data-target="skills">課程技能</button>
+        <button class="nav-link btn-link" type="button" data-target="projects">學員成果</button>
+        <button class="nav-link btn-link" type="button" data-target="contact">立即報名</button>
+      </div>
+    </nav>
+  </header>
+  <!-- SECTION:NAV-END -->
+
+  <main>
+
+    <!-- SECTION:HERO-START -->
+    <section class="hero-section">
+      <div>
+        <span class="hero-tag">個人品牌網站課程</span>
+
+        <h1 class="hero-title">
+          讓你的<span>運動專業</span><br>
+          被更多人看見
+        </h1>
+
+        <p class="hero-subtitle">
+          從個人介紹、課程服務到學員成果展示，建立高質感運動網站，
+          幫助你提升信任感、增加詢問度，打造專屬教練品牌。
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary cta-btn" type="button">立即報名</button>
+          <button class="btn btn-outline btn-link" type="button" data-target="projects">查看成果</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="coach-visual">
+          <div class="coach-label">
+            <strong>Personal Coach Website</strong>
+            <p>專業形象 × 課程展示 × 學員轉換</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:HERO-END -->
+
+    <!-- SECTION:ABOUT-START -->
+    <section class="section about-section">
+      <h2 class="section-title">關於講師</h2>
+
+      <p class="section-text">
+        從熱愛運動開始，我投入體適能訓練、運動指導與健康促進領域多年。
+        從協助學員改善體能、建立運動習慣，到規劃專業課程與團體訓練，
+        我深刻體會到每個人的進步都來自持續累積與正確指導。
+      </p>
+
+      <div class="about-grid">
+        <div class="info-card">
+          <h3>教學核心理念</h3>
+          <p>
+            以科學訓練、因材施教與健康優先為核心，
+            幫助學員建立長期可持續的運動習慣。
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>品牌建立目標</h3>
+          <p>
+            讓教練不只會教，也能透過網站清楚呈現專業，
+            增加信任感與課程報名機會。
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:ABOUT-END -->
+
+    <!-- SECTION:SKILLS-START -->
+    <section class="section skills-section">
+      <h2 class="section-title">課程技能</h2>
+
+      <p class="section-text">
+        本課程將協助你整理運動專業內容，並轉化成清楚明白、能學習的運動項目。
+      </p>
+
+      <div class="card-grid">
+        <div class="skill-card">
+          <div class="skill-number">01</div>
+          <h3>體適能評估</h3>
+          <p>建立學員初始狀態分析，掌握訓練方向。</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-number">02</div>
+          <h3>重量訓練指導</h3>
+          <p>呈現專業動作教學與安全訓練流程。</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-number">03</div>
+          <h3>核心肌群訓練</h3>
+          <p>強化穩定度、姿勢控制與身體協調能力。</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-number">04</div>
+          <h3>運動營養規劃</h3>
+          <p>協助學員理解飲食與訓練成果的關聯。</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-number">05</div>
+          <h3>客製化課表設計</h3>
+          <p>依照不同目標設計專屬訓練計畫。</p>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:SKILLS-END -->
+
+    <!-- SECTION:PROJECTS-START -->
+    <section class="section projects-section">
+      <h2 class="section-title">學員成果展示</h2>
+
+      <p class="section-text">
+        透過分類篩選、滑入動畫與點擊展開效果，讓成果案例更有互動感。
+      </p>
+
+      <div class="filter-group">
+        <button class="filter-btn active" type="button" data-filter="all">全部</button>
+        <button class="filter-btn" type="button" data-filter="muscle">增肌</button>
+        <button class="filter-btn" type="button" data-filter="fatloss">減脂</button>
+        <button class="filter-btn" type="button" data-filter="fitness">體能</button>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card" data-category="muscle">
+          <h3>增肌轉型計畫</h3>
+          <p>12 週增肌訓練，協助學員建立肌力基礎與訓練習慣。</p>
+          <div class="project-more">
+            成果：體脂下降 5%，肌肉量增加 3kg，並學會自主安排訓練菜單。
+          </div>
+        </article>
+
+        <article class="project-card" data-category="fatloss">
+          <h3>減脂體態雕塑</h3>
+          <p>16 週減脂課程，搭配飲食觀念與規律運動安排。</p>
+          <div class="project-more">
+            成果：體重下降 8kg，建立穩定運動習慣，改善體態與精神狀態。
+          </div>
+        </article>
+
+        <article class="project-card" data-category="fitness">
+          <h3>體能提升專案</h3>
+          <p>強化心肺耐力、爆發力與核心穩定。</p>
+          <div class="project-more">
+            成果：完成個人運動目標，提升日常活動能力與訓練表現。
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- SECTION:PROJECTS-END -->
+
+    <!-- SECTION:CONTACT-START -->
+    <section class="section contact-section">
+      <h2 class="section-title">立即報名</h2>
+
+      <p class="section-text">
+        填寫下方表單，我們將協助你了解課程內容，並規劃適合你的運動個人網站方向。
+      </p>
+
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h3>聯絡資訊</h3>
+          <p>LINE：@sportcoach</p>
+          <p>Facebook：Sport Coach Studio</p>
+          <p>Instagram：@sportcoach.tw</p>
+          <p>電話：0912-345-678</p>
+          <p>Email：coach@example.com</p>
+          <p>地址：台中市健康路 100 號</p>
+        </div>
+
+        <form class="form" novalidate>
+          <div class="form-row">
+            <label class="form-label">姓名 *</label>
+            <input class="form-input name-input" type="text" placeholder="請輸入姓名">
+            <div class="error-message name-error"></div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">聯絡電話 *</label>
+            <input class="form-input phone-input" type="tel" placeholder="請輸入電話">
+            <div class="error-message phone-error"></div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">Email *</label>
+            <input class="form-input email-input" type="email" placeholder="請輸入 Email">
+            <div class="error-message email-error"></div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">年齡 *</label>
+            <input class="form-input age-input" type="number" placeholder="請輸入年齡">
+            <div class="error-message age-error"></div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">運動經驗 *</label>
+            <select class="form-select experience-input">
+              <option value="">請選擇</option>
+              <option value="初學者">初學者</option>
+              <option value="有基礎">有基礎</option>
+              <option value="進階訓練者">進階訓練者</option>
+            </select>
+            <div class="error-message experience-error"></div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">健身目標</label>
+            <input class="form-input" type="text" placeholder="例如：減脂、增肌、體能提升">
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">想詢問的問題</label>
+            <textarea class="form-textarea" placeholder="請輸入問題"></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">送出報名資料</button>
+          <div class="success-message"></div>
+        </form>
+      </div>
+    </section>
+    <!-- SECTION:CONTACT-END -->
+
+  </main>
+
+  <!-- SECTION:BACKTOP-START -->
+  <button class="back-top" type="button">↑</button>
+  <!-- SECTION:BACKTOP-END -->
+
+  <!-- SECTION:FOOTER-START -->
+  <footer class="footer">
+    © 2026 SPORT COACH. All Rights Reserved.
+  </footer>
+  <!-- SECTION:FOOTER-END -->
+
+  <script>
+    /* JS:NAV-START */
+    const menuBtn = document.querySelector(".menu-btn");
+    const navLinks = document.querySelector(".nav-links");
+    const linkButtons = document.querySelectorAll(".btn-link");
+
+    menuBtn.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
+    });
+
+    linkButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const targetName = button.dataset.target;
+        const targetSection = document.querySelector("." + targetName + "-section");
+
+        if (targetSection) {
+          targetSection.scrollIntoView({
+            behavior: "smooth"
+          });
+        }
+
+        navLinks.classList.remove("open");
+      });
+    });
+    /* JS:NAV-END */
+
+    /* JS:HERO-START */
+    const ctaBtn = document.querySelector(".cta-btn");
+    const contactSection = document.querySelector(".contact-section");
+
+    ctaBtn.addEventListener("click", function () {
+      contactSection.scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+    /* JS:HERO-END */
+
+    /* JS:PROJECTS-START */
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    function showProjectCards() {
+      projectCards.forEach(function (card, index) {
+        setTimeout(function () {
+          card.classList.add("show");
+        }, index * 160);
+      });
+    }
+
+    showProjectCards();
+
+    filterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        projectCards.forEach(function (card) {
+          const category = card.dataset.category;
+
+          if (filter === "all" || filter === category) {
+            card.style.display = "block";
+            setTimeout(function () {
+              card.classList.add("show");
+            }, 50);
+          } else {
+            card.style.display = "none";
+            card.classList.remove("show");
+          }
+        });
+      });
+    });
+
+    projectCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        card.classList.toggle("open");
+      });
+    });
+    /* JS:PROJECTS-END */
+
+    /* JS:CONTACT-START */
+    const form = document.querySelector(".form");
+    const nameInput = document.querySelector(".name-input");
+    const phoneInput = document.querySelector(".phone-input");
+    const emailInput = document.querySelector(".email-input");
+    const ageInput = document.querySelector(".age-input");
+    const experienceInput = document.querySelector(".experience-input");
+
+    const nameError = document.querySelector(".name-error");
+    const phoneError = document.querySelector(".phone-error");
+    const emailError = document.querySelector(".email-error");
+    const ageError = document.querySelector(".age-error");
+    const experienceError = document.querySelector(".experience-error");
+    const successMessage = document.querySelector(".success-message");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      let isValid = true;
+
+      nameError.textContent = "";
+      phoneError.textContent = "";
+      emailError.textContent = "";
+      ageError.textContent = "";
+      experienceError.textContent = "";
+      successMessage.textContent = "";
+
+      if (nameInput.value.trim() === "") {
+        nameError.textContent = "請輸入姓名";
+        isValid = false;
+      }
+
+      if (!/^09\d{8}$/.test(phoneInput.value.trim())) {
+        phoneError.textContent = "請輸入正確手機格式，例如 0912345678";
+        isValid = false;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+        emailError.textContent = "請輸入正確 Email 格式";
+        isValid = false;
+      }
+
+      if (ageInput.value.trim() === "" || Number(ageInput.value) <= 0) {
+        ageError.textContent = "請輸入正確年齡";
+        isValid = false;
+      }
+
+      if (experienceInput.value === "") {
+        experienceError.textContent = "請選擇運動經驗";
+        isValid = false;
+      }
+
+      if (isValid) {
+        successMessage.textContent = "表單已送出，感謝你的報名！";
+        form.reset();
+      }
+    });
+    /* JS:CONTACT-END */
+
+    /* JS:BACKTOP-START */
+    const backTopBtn = document.querySelector(".back-top");
+
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 500) {
+        backTopBtn.classList.add("show");
+      } else {
+        backTopBtn.classList.remove("show");
+      }
+    });
+
+    backTopBtn.addEventListener("click", function () {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+    /* JS:BACKTOP-END */
+  </script>
+
+</body>
+</html>
